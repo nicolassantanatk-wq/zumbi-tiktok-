@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zumbi até a Casa</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10151b;color:white;
+ font-family:Arial;text-align:center;
+}
+h1{color:#75ff68}
+.arena{
+ margin:15px;padding:15px;
+ height:360px;border-radius:20px;
+ background:linear-gradient(#172b3b,#344b31);
+ position:relative;overflow:hidden;
+ border:2px solid #75ff68;
+}
+.house{
+ position:absolute;right:12px;top:100px;
+ font-size:75px;
+}
+#zombie{
+ position:absolute;left:5%;top:155px;
+ font-size:65px;
+ transition:left .7s;
+}
+.road{
+ position:absolute;bottom:35px;left:0;
+ width:100%;height:65px;
+ background:#555;
+ border-top:4px dashed white;
+}
+#progress{
+ margin:15px;height:18px;
+ background:#333;border-radius:20px;
+ overflow:hidden;
+}
+#bar{
+ height:100%;width:0%;
+ background:#70ff62;
+ transition:width .5s;
+}
+button{
+ border:0;border-radius:12px;
+ padding:14px 10px;margin:5px;
+ color:white;background:#343c56;
+ font-weight:bold;font-size:15px;
+}
+#status{color:#91ff82;font-weight:bold}
+</style>
+</head>
+<body>
+
+<h1>🧟 ZUMBI ATÉ A CASA</h1>
+<p>Ajude ou atrapalhe o zumbi!</p>
+
+<div class="arena">
+ <div class="house">🏠</div>
+ <div id="zombie">🧟</div>
+ <div class="road"></div>
+</div>
+
+<h3>Progresso até a casa</h3>
+<div id="progress"><div id="bar"></div></div>
+
+<p id="status">O zumbi está chegando...</p>
+<p>Casas conquistadas: <b id="score">0</b></p>
+
+<button onclick="gift('rosa')">🌹 Rosa</button>
+<button onclick="gift('diamond')">💎 Diamante</button>
+<button onclick="gift('present')">🎁 Presente</button>
+<button onclick="gift('like')">❤️ Curtidas</button>
+<button onclick="gift('rocket')">🚀 Foguete</button>
+
+<script>
+let distance=0;
+let score=0;
+let running=true;
+
+const zombie=document.getElementById("zombie");
+const bar=document.getElementById("bar");
+const statusText=document.getElementById("status");
+const scoreText=document.getElementById("score");
+
+function update(){
+ distance=Math.max(0,Math.min(100,distance));
+ zombie.style.left=(5+distance*.72)+"%";
+ bar.style.width=distance+"%";
+}
+
+function gift(type){
+ if(type==="rosa"){
+  distance-=15;
+  statusText.innerText="🌹 O zumbi foi empurrado!";
+ }
+ if(type==="diamond"){
+  distance+=30;
+  statusText.innerText="💎 O zumbi avançou muito!";
+ }
+ if(type==="present"){
+  distance+=15;
+  statusText.innerText="🎁 Presente! Ele correu!";
+ }
+ if(type==="like"){
+  zombie.animate([
+   {transform:"rotate(-20deg)"},
+   {transform:"rotate(20deg)"},
+   {transform:"rotate(-20deg)"},
+   {transform:"rotate(0deg)"}
+  ],{duration:800});
+  statusText.innerText="❤️ O zumbi está dançando!";
+ }
+ if(type==="rocket"){
+  distance+=45;
+  statusText.innerText="🚀 SUPER IMPULSO!";
+ }
+ update();
+ checkHouse();
+}
+
+function checkHouse(){
+ if(distance>=100){
+  running=false;
+  score++;
+  scoreText.innerText=score;
+  statusText.innerText="🏠 ELE CHEGOU! NOVA RODADA!";
+  zombie.innerText="🧟‍♂️";
+  setTimeout(()=>{
+   distance=0;
+   update();
+   statusText.innerText="Nova rodada! Vamos de novo!";
+   running=true;
+  },2500);
+ }
+}
+
+setInterval(()=>{
+ if(running){
+  distance+=0.5;
+  update();
+  checkHouse();
+ }
+},500);
+
+</script>
+</body>
+</html>
